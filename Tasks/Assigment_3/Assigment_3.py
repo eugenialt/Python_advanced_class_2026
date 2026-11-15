@@ -13,10 +13,18 @@
 #Important: use the slice operator, filter and lambda-expression!
 
 def process(names, last, notStartingWith):
-    return None
+    names =names.split(", ")
+    if last in names:
+        lastIndex = names.index(last)
+        names =names[:lastIndex + 1]
+    else:
+        pass
+    
+    lastarr = filter(lambda x: x[:len(notStartingWith)] != notStartingWith , names)
+    return list(lastarr)    
 
 #Examples: 
-process("Thomas, Michael, Thomas, Andrea, Barbara, Susanne, Michael, Fabian, Hans", "Fabian", "A")
+print(process("Thomas, Michael, Thomas, Andrea, Barbara, Susanne, Michael, Fabian, Hans", "Fabian", "A"))
 #shall return ['Thomas', 'Michael', 'Thomas', 'Barbara', 'Susanne', 'Michael', 'Fabian']
 
 process("Andrea,Barbara", "NotInList", "Bar")
@@ -31,11 +39,14 @@ process("Andrea,Barbara", "NotInList", "Bar")
 #and returns a dictionary containing the names as keys and the number of characters of each respective name as value
 
 def toDict(names):
-    return None
+    result = {}
+    for name in names:
+        result[name] = len(name)
+    return result   
 
-
+## my_dict['name'] = 'Name'
 #Example:
-toDict(['Thomas', 'Michael', 'Thomas', 'Barbara', 'Susanne', 'Michael', 'Fabian'])
+print(toDict(['Thomas', 'Michael', 'Thomas', 'Barbara', 'Susanne', 'Michael', 'Fabian']))
 #shall return {'Barbara': 7, 'Fabian': 6, 'Michael': 7, 'Susanne': 7, 'Thomas': 6} #note that the order might be different (why is this?)
 
 
@@ -46,10 +57,10 @@ toDict(['Thomas', 'Michael', 'Thomas', 'Barbara', 'Susanne', 'Michael', 'Fabian'
 #
 
 def toListSkipLowerCase(tuple):
-    return None
+    return [word for word in tuple if not word[0].islower()]
     
 #Examples:
-toListSkipLowerCase(("hans", "Fritz", "max", "Petra", "Susanne", "toni"))
+print(toListSkipLowerCase(("hans", "Fritz", "max", "Petra", "Susanne", "toni")))
 #shall return ["Fritz","Petra", "Susanne"]
 
 toListSkipLowerCase(("hans", "max"))
@@ -64,10 +75,13 @@ toListSkipLowerCase(("hans", "max"))
 #and returns a list of the results after applying "func" to each item of "lst".
 
 def applyFuncToAll(func, lst):
-    return None
+    arr = []
+    for i in lst:
+        arr.append(func(i))
+    return arr
     
 #Examples:
-applyFuncToAll(lambda i: i*2, [1,2,3])
+print(applyFuncToAll(lambda i: i*2, [1,2,3]))
 #shall return [2,4,6]
 
 applyFuncToAll(len, ["a","bb","ccc"])
@@ -81,11 +95,17 @@ applyFuncToAll(len, ["a","bb","ccc"])
 #Implement a procedure "swallowException" that takes a function "func" and returns the value that is returned when executing "func". In case the execution of func raises a "division-by-zero" execption, the returned value shall be the string "only chuck norris is allowed to divide by zero". In case another exception occurs, the returned value shall be the string "something went wrong".
 
 def swallowException(func):
-    v = func()
-    return v
+    try:
+        v = func()
+    except ZeroDivisionError:
+        return "only chuck norris is allowed to divide by zero"
+    except Exception:
+        return "something went wrong"
+    else:
+        return v
     
 #Examples:
-swallowException(lambda: 100)
+print(swallowException(lambda: 100))
 #shall return 100
 
 #swallowException(lambda: 100/0)
