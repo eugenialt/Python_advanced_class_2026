@@ -25,8 +25,6 @@ class Account:
   def deposit(self, amount = 0):
     if amount > 0:
       self.__balance = self.__balance + amount
-    else:
-      pass
   
   def withdraw(self, amount):
     if amount> 0 :
