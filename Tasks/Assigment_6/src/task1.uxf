@@ -1,34 +1,34 @@
-<diagram program="umletino" version="15.1"><zoom_level>11</zoom_level><help_text>
+<diagram program="umletino" version="15.1"><zoom_level>9</zoom_level><help_text>
 
-		</help_text><element><id>UMLClass</id><coordinates><x>0</x><y>88</y><w>231</w><h>110</h></coordinates><panel_attributes>MainComponent
+		</help_text><element><id>UMLClass</id><coordinates><x>66</x><y>181</y><w>189</w><h>90</h></coordinates><panel_attributes>MainComponent
 --
 + elements: list
 --
 + __init__()
 + add(e: Element)
-+ display()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>231</x><y>385</y><w>231</w><h>110</h></coordinates><panel_attributes>/Element/
++ display()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>255</x><y>424</y><w>189</w><h>90</h></coordinates><panel_attributes>/Element/
 --
 +ClassAttribute = ["A","B"]
 +__init__(name,secret)
 /+ show()/
 -aMethod
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>539</x><y>88</y><w>231</w><h>121</h></coordinates><panel_attributes>Sub	
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>507</x><y>181</y><w>189</w><h>99</h></coordinates><panel_attributes>Sub	
 --
 +__init__(name, secret, strParam1, strParam2)
 -p : 	String
 +container: Container
 +show()	
-+__repr__</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>814</x><y>374</y><w>231</w><h>121</h></coordinates><panel_attributes>Container
++__repr__</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>732</x><y>415</y><w>189</w><h>99</h></coordinates><panel_attributes>Container
 --
 +__init__(s1, s2):
 +clear()
-+__repr__</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>396</x><y>220</y><w>187</w><h>187</h></coordinates><panel_attributes>lt=&lt;&lt;-
++__repr__</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>390</x><y>289</y><w>153</w><h>153</h></coordinates><panel_attributes>lt=&lt;&lt;-
 &lt;*&gt;-
 m1=1
-m2=*</panel_attributes><additional_attributes>10;150;150;10</additional_attributes></element><element><id>Relation</id><coordinates><x>726</x><y>220</y><w>154</w><h>176</h></coordinates><panel_attributes>lt=&lt;&lt;-
+m2=*</panel_attributes><additional_attributes>10;150;150;10</additional_attributes></element><element><id>Relation</id><coordinates><x>660</x><y>289</y><w>126</w><h>144</h></coordinates><panel_attributes>lt=&lt;&lt;-
 -&gt;
 m1=1
-m2=1</panel_attributes><additional_attributes>120;140;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>121</x><y>198</y><w>154</w><h>209</h></coordinates><panel_attributes>lt=&lt;&lt;-
+m2=1</panel_attributes><additional_attributes>120;140;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>165</x><y>271</y><w>126</w><h>171</h></coordinates><panel_attributes>lt=&lt;&lt;-
 &lt;*&gt;-
 m1=1
 m2=*</panel_attributes><additional_attributes>120;170;10;10</additional_attributes></element></diagram>
